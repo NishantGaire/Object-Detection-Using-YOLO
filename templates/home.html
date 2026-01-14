@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Sign Detection using YOLOv8</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://www.thewindscreenco.co.uk/wp-content/uploads/2020/03/08-Traffic-Sign-Recognition-1000x491.png'); 
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+
+        .content {
+            color: black;
+            background-color: #b9fff3; 
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            width: 80%; 
+            max-width: 800px; 
+            padding: 20px; 
+        }
+
+        .boxes {
+            padding: 20px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            width: 200px;
+            height: 150px;
+            background-color: #ffdab9;
+            color: black;
+            margin: 0 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .box a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            text-decoration: none;
+            color: white;
+            background-color: #4CAF50;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .box a:hover {
+            background-color: #45a049;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0px -4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    
+        <div class="content">
+            <h1>Traffic Sign Detection using YOLOv8</h1>
+        </div>
+
+        <div class="boxes">
+            <div class="box image">
+                <p>Want to detect sign on an image?</p>
+                <a href="/image">Upload Image</a>
+            </div>
+            <div class="box video">
+                <p>Want to detect sign on a Video?</p>
+                <a href="/FrontPage">Upload Video</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; Prepared by: Nishant Gaire, Anil Kumar Shrestha, Manish Silwal</p>
+    </footer>
+</body>
+</html>

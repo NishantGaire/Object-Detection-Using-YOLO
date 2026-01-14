@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            background-image: url('https://live.staticflickr.com/65535/48227525142_d699b14612_c.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="file"] {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            align-self: center;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #result {
+            width: 100%; 
+            padding: 0 10px; 
+            margin-bottom: 20px;
+            text-align: center;
+            background-color: white;
+        }
+
+        #result-img {
+            width: 100%; 
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #detection-text {
+            margin-top: 20px;
+            text-align: center;
+            padding: 10px;
+            background-color: white; 
+            border-radius: 5px; 
+        }
+
+        #detection-text p {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0; 
+        }
+
+        #result-img, #precision-recall-plot {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Traffic Detection</h1>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".jpg, .jpeg, .png" required>
+            <button type="submit">Upload and Detect</button>
+        </form>
+        
+        <div id="result">
+            {% if result_img_path %}
+            <img id="result-img" src="data:image/png;base64,{{ result_img_path }}" alt="Result Image">
+            <img id="precision-recall-plot" src="data:image/png;base64,{{ plot_img }}" alt="Precision and Recall Plot">
+            <div id="detection-text">
+                <p>{{ detection_text }}</p>
+            </div>
+            {% endif %}
+        </div>    
+    </div>
+</body>
+</html>

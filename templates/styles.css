@@ -1,0 +1,52 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2; 
+}
+
+
+.form-container {
+    max-width: 400px;
+    margin: 0 auto; 
+    padding: 20px;
+    background-color: #fff; 
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); 
+}
+
+
+h2 {
+    text-align: center;
+    color: #333; 
+}
+
+
+input[type="text"],
+input[type="password"],
+input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+
+input[type="submit"] {
+    background-color: #4CAF50; 
+    color: white;
+    cursor: pointer;
+}
+
+
+a {
+    color: #008CBA;
+    text-decoration: none;
+}
+
+
+a:hover {
+    color: #0056b3; 
+}
